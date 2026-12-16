@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Sketch Bros. — Hand-Drawn Platformer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&family=Patrick+Hand&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="desk-surface">
+    <div class="sketchbook-frame">
+      <!-- Spiral binding rings along the top -->
+      <div class="spiral-rings" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
+
+      <header class="book-header">
+        <div class="brand-badge">
+          <span class="ink-dot"></span>
+          <h1>SKETCH BROS.</h1>
+          <span class="subtitle">Notebook Edition</span>
+        </div>
+        <div class="header-controls">
+          <label class="volume-control" title="Master Volume">
+            <span>🔊</span>
+            <input id="volume-slider" type="range" min="0" max="100" value="75" aria-label="Master Volume" />
+          </label>
+          <button id="btn-music" class="sketch-btn" title="Toggle Music">🎵 Music: ON</button>
+          <button id="btn-mute" class="sketch-btn" title="Toggle Sound (M)">🔊 Sound: ON</button>
+          <button id="btn-pause" class="sketch-btn" title="Pause (P)">⏸ Pause</button>
+          <button id="btn-restart" class="sketch-btn" title="Restart Level (R)">↺ Restart</button>
+        </div>
+      </header>
+
+      <main class="canvas-wrapper">
+        <canvas id="game-canvas" width="960" height="540" tabindex="0"></canvas>
+
+        <!-- Touch / On-screen controls for smaller devices or mouse clicks -->
+        <div class="touch-controls" id="touch-controls" aria-label="On-screen game controls">
+          <div class="touch-left">
+            <button class="pad-btn" data-key="ArrowLeft" aria-label="Move Left">◀</button>
+            <button class="pad-btn" data-key="ArrowRight" aria-label="Move Right">▶</button>
+          </div>
+          <div class="touch-right">
+            <button class="pad-btn action-btn" data-key="KeyX" aria-label="Run or Shoot">★</button>
+            <button class="pad-btn jump-btn" data-key="Space" aria-label="Jump">▲</button>
+          </div>
+        </div>
+      </main>
+
+      <footer class="controls-legend">
+        <span><kbd>←</kbd><kbd>→</kbd> or <kbd>A</kbd><kbd>D</kbd> Move</span>
+        <span><kbd>Space</kbd> / <kbd>↑</kbd> / <kbd>W</kbd> Jump (hold for higher)</span>
+        <span><kbd>Shift</kbd> / <kbd>X</kbd> / <kbd>Z</kbd> Run &amp; Ink-Ball</span>
+        <span><kbd>P</kbd> Pause</span>
+        <span><kbd>M</kbd> Mute</span>
+      </footer>
+    </div>
+  </div>
+
+  <script defer src="src/audio.js"></script>
+  <script defer src="src/sketchRenderer.js"></script>
+  <script defer src="src/levels.js"></script>
+  <script defer src="src/entities.js"></script>
+  <script defer src="src/game.js"></script>
+</body>
+</html>
